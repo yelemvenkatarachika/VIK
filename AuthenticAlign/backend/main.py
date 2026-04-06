@@ -1,0 +1,25 @@
+from fastapi import FastAPI
+from app.api import endpoints
+from fastapi.middleware.cors import CORSMiddleware
+
+app = FastAPI(
+    title="AuthenticAlign API",
+    description="Diagnostic Engine for Integrity-First Resume Optimization",
+    version="1.0.0"
+)
+
+# Crucial for Streamlit frontend interaction
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"], 
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(endpoints.router, prefix="/api/v1")
+
+if __name__ == "__main__":
+    import uvicorn
+    # Make sure this runs correctly via uvicorn backend.main:app
+    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
